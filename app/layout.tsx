@@ -37,6 +37,7 @@ export default function RootLayout({
         <meta name="naver-site-verification" content="69258f7a70789d0af4c8468bdfc410d3890aca74" />
         <meta name="google-site-verification" content="WjnVrfOKHQ19bmb5LR9rPDChppoks2mr3Yy_cP8gPmY" />
         <meta name="google-site-verification" content="Q1aU08nng0PMUmWBGWIBYb7h2iwC9R0o0K2dN1HhBeU" />
+        <meta name="google-site-verification" content="wZsjLF4HzLjfHp3SfkKIyw1LGdFmeH9-6VWp5WP3Flk" />
         <meta property="og:title" content="샐리문 AI 개방형 정보 허브" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
