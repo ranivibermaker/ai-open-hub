@@ -34,6 +34,7 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
+        <meta name="naver-site-verification" content="69258f7a70789d0af4c8468bdfc410d3890aca74" />
         <meta property="og:title" content="샐리문 AI 개방형 정보 허브" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
