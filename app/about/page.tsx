@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { profileJsonLd } from "@/lib/jsonld";
-import { SITE } from "@/lib/site";
+import { CATEGORIES, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "영란대표 소개",
+  title: "소개",
   description:
-    "샐리문 AI 개방형 정보 허브 운영자 영란대표 소개. 마케팅코어 진단부터 검색·AI 노출(GEO), 상담 전환 설계까지 연결하는 파트너입니다.",
+    "샐리문 허브 운영자 영란대표 소개. 어르신·생활 혜택, AI·마케팅, 심리 노트를 정리하는 편집 허브입니다.",
   alternates: {
     canonical: `${SITE.url}/about`,
   },
@@ -21,20 +21,21 @@ export default function AboutPage() {
           <p className="eyebrow">운영자 소개</p>
           <h1>영란대표</h1>
           <p className="page-lead">
-            샐리문 AI 개방형 정보 허브를 운영합니다. 역할은{" "}
-            <strong>{SITE.positioning}</strong>입니다.
+            샐리문 허브를 운영합니다. 이 허브는 {SITE.positioning}입니다.
           </p>
 
           <section>
-            <h2>어떤 일을 연결하나요?</h2>
+            <h2>이 허브는 어떤 글을 정리하나요?</h2>
             <p>
-              마케팅의 핵심을 먼저 진단하고, 검색엔진과 AI 검색에 정보가 읽히는
-              구조를 맞춘 뒤, 상담으로 이어지는 흐름을 설계하는 일을 지향합니다.
+              마음을 읽는 심리의 눈으로, 생활·마케팅·마음의 실마리를 나눠
+              정리합니다. 확인되지 않은 경력, 자격, 통계는 적지 않습니다.
             </p>
             <ul>
-              <li>마케팅코어 진단: 무엇을 알리고, 누구에게, 어떤 근거로 말할지 정리합니다.</li>
-              <li>검색·AI 노출(GEO): 출처, 날짜, 질문형 본문처럼 인용 가능한 문서 구조를 맞춥니다.</li>
-              <li>상담 전환 설계: 정보를 읽은 사람이 다음 행동을 이해할 수 있게 안내 흐름을 정리합니다.</li>
+              {CATEGORIES.map((category) => (
+                <li key={category.id}>
+                  {category.name}: {category.description}
+                </li>
+              ))}
             </ul>
           </section>
 

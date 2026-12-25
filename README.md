@@ -1,8 +1,8 @@
-# 샐리문 AI 개방형 정보 허브
+# 샐리문 허브
 
-Sallyymoon AI-Open Information Hub v1. 계획 도메인은 `hub.sallyymoon.com`입니다.
+Sallyymoon Hub. 계획 도메인은 `hub.sallyymoon.com`입니다.
 
-검색엔진과 AI 검색이 읽을 수 있는 HTML, `robots.txt`, `llms.txt`, `sitemap.xml`, JSON-LD를 제공하는 한국어 편집형 정보 허브입니다.
+어르신·생활 혜택, AI·마케팅, 심리 노트를 정리하는 한국어 편집형 허브입니다. 검색엔진과 AI 검색이 읽을 수 있는 HTML, `robots.txt`, `llms.txt`, `sitemap.xml`, JSON-LD를 제공합니다.
 
 ## 실행
 
@@ -15,8 +15,9 @@ npm run dev
 
 ```bash
 npm run build
-npm run start
 ```
+
+정적 결과물은 `out/`에 생성됩니다.
 
 ## 주요 경로
 

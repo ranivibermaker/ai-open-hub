@@ -2,7 +2,7 @@
   "name": "sallyymoon-ai-open-hub",
   "version": "1.0.0",
   "private": true,
-  "description": "샐리문 AI 개방형 정보 허브 — 검색·AI 인용을 위한 한국어 편집형 정보 허브 v1",
+  "description": "샐리문 허브 — 어르신·생활 혜택, AI·마케팅, 심리 노트를 정리하는 한국어 편집형 허브",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

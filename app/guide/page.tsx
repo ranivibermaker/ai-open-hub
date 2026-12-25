@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { SITE, VERIFICATION_PRINCIPLES } from "@/lib/site";
+import { CATEGORIES, SITE, VERIFICATION_PRINCIPLES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "사용·검증 가이드",
   description:
-    "샐리문 AI 개방형 정보 허브의 공식 출처 표기, 날짜 정책, 수정 원칙, 이용약관과 개인정보처리방침 v1 기준입니다.",
+    "샐리문 허브의 공식 출처 표기, 날짜 정책, 수정 원칙, 이용약관과 개인정보처리방침 v1 기준입니다.",
   alternates: {
     canonical: `${SITE.url}/guide`,
   },
@@ -22,6 +22,17 @@ export default function GuidePage() {
             이용약관과 개인정보처리방침은 v1 기준이며, 확인되지 않은 운영 정보는
             자리표시로 남깁니다.
           </p>
+
+          <section className="guide-block">
+            <h2>카테고리는 어떻게 나누나요?</h2>
+            <ul>
+              {CATEGORIES.map((category) => (
+                <li key={category.id}>
+                  {category.name} · 상단 메뉴 표기 {category.shortName}
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section className="guide-block">
             <h2>공식 출처는 어떻게 표기하나요?</h2>
@@ -60,7 +71,7 @@ export default function GuidePage() {
             <ul>
               <li>확인된 사실은 출처와 함께 적습니다.</li>
               <li>일반적인 읽기 방법, 점검 순서, 편집 원칙은 일반 설명으로 안내합니다.</li>
-              <li>웰니스, 법률, 세무, 의료처럼 개인 상황에 따라 달라지는 주제는 일반 설명으로만 읽고, 공식 안내와 전문가 확인을 우선합니다.</li>
+              <li>복지, 법률, 세무, 의료, 심리처럼 개인 상황에 따라 달라지는 주제는 일반 설명으로만 읽고, 공식 안내와 전문가 확인을 우선합니다.</li>
               <li>샘플·템플릿 기사는 구조 예시이며 외부 사실의 최종 근거가 아닙니다.</li>
             </ul>
           </section>
@@ -79,11 +90,11 @@ export default function GuidePage() {
           <section className="guide-block" id="terms">
             <h2>이용약관 (v1 기준)</h2>
             <p>
-              이 이용약관은 샐리문 AI 개방형 정보 허브 v1의 기본 안내입니다. 세부
-              운영 정보가 확인되면 이 문서를 갱신합니다.
+              이 이용약관은 샐리문 허브 v1의 기본 안내입니다. 세부 운영 정보가
+              확인되면 이 문서를 갱신합니다.
             </p>
             <ul>
-              <li>허브의 글은 일반적인 정보 제공을 목적으로 하며, 개별 법률·의료·세무 자문을 대신하지 않습니다.</li>
+              <li>허브의 글은 일반적인 정보 제공을 목적으로 하며, 개별 법률·의료·세무·심리 자문을 대신하지 않습니다.</li>
               <li>이용자는 글의 날짜와 출처를 확인한 뒤 정보를 활용해야 합니다.</li>
               <li>샘플 글은 템플릿 예시로 표시되며, 실제 제도나 성과를 보증하지 않습니다.</li>
               <li>허브 문서를 인용할 때는 글 제목, 운영자 영란대표, 주소, 확인한 날짜를 함께 밝혀 주세요.</li>

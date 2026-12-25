@@ -1,3 +1,5 @@
+import { getCategoryByName } from "@/lib/site";
+
 type ThumbnailSlotProps = {
   title: string;
   category: string;
@@ -11,9 +13,13 @@ export function ThumbnailSlot({
   src,
   variant = "card",
 }: ThumbnailSlotProps) {
+  const meta = getCategoryByName(category);
+  const tone = meta?.tone === "ai" ? "ai" : "warm";
+  const shortName = meta?.shortName ?? category;
+
   if (src) {
     return (
-      <div className={`thumb thumb-${variant}`}>
+      <div className={`thumb thumb-${variant} thumb-${tone}`}>
         {/* Designer thumbnails can be dropped in later via the post JSON thumbnail field. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={`${title} 썸네일`} />
@@ -23,13 +29,19 @@ export function ThumbnailSlot({
 
   return (
     <div
-      className={`thumb thumb-${variant} thumb-placeholder`}
+      className={`thumb thumb-${variant} thumb-${tone} thumb-placeholder`}
       role="img"
       aria-label={`${title} 썸네일 자리`}
     >
-      <span className="thumb-kicker">{category}</span>
-      <span className="thumb-label">16:9 썸네일 자리</span>
-      <span className="thumb-note">이후 @디자인 이미지를 넣을 수 있습니다</span>
+      <span className="thumb-kicker">
+        <span className="moon-mark moon-mark-sm" aria-hidden="true" />
+        {shortName}
+      </span>
+      <span className="thumb-label">{title}</span>
+      <span className="thumb-foot">
+        <span>영란대표</span>
+        <span>sallyymoon.com</span>
+      </span>
     </div>
   );
 }

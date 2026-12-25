@@ -38,7 +38,13 @@ export default function RootLayout({
         <meta name="google-site-verification" content="WjnVrfOKHQ19bmb5LR9rPDChppoks2mr3Yy_cP8gPmY" />
         <meta name="google-site-verification" content="Q1aU08nng0PMUmWBGWIBYb7h2iwC9R0o0K2dN1HhBeU" />
         <meta name="google-site-verification" content="wZsjLF4HzLjfHp3SfkKIyw1LGdFmeH9-6VWp5WP3Flk" />
-        <meta property="og:title" content="샐리문 AI 개방형 정보 허브" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+        <meta property="og:title" content="샐리문 허브" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />

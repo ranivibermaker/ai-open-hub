@@ -21,19 +21,19 @@ export default function HomePage() {
       <JsonLd data={websiteJsonLd()} />
       <section className="hero">
         <div className="wrap">
-          <p className="eyebrow">hub.sallyymoon.com · 검색과 AI 인용을 위한 개방형 허브</p>
-          <h1>{SITE.name}</h1>
+          <p className="hero-kicker">SALLYMOON HUB · 생활 · 마케팅 · 마음</p>
+          <h1>
+            마음을 읽는 심리의 눈으로,
+            <br />
+            생활·마케팅·마음의 실마리를 정리합니다
+          </h1>
           <p className="hero-lead">
-            공식 출처와 검증 기준으로 정리한 한국어 정보 허브입니다. 짧은 요약,
-            질문형 본문, 날짜와 출처를 함께 제공해 Google·Naver 검색과
-            ChatGPT·Perplexity·Claude 인용이 읽기 쉬운 문서를 목표로 합니다.
+            어르신·생활 혜택, AI·마케팅, 심리 노트를 한곳에서 읽도록 정리합니다.
+            검색해서 들어온 분이 바로 확인할 수 있는 담백한 글로 담았습니다.
           </p>
         </div>
       </section>
-
-      <div className="wrap">
-        <HomeExplorer posts={posts} />
-      </div>
+      <HomeExplorer posts={posts} />
     </>
   );
 }
