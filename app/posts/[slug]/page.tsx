@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { RichText } from "@/components/RichText";
 import { ThumbnailSlot } from "@/components/ThumbnailSlot";
 import { articleJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
-import { SITE, formatKoreanDate } from "@/lib/site";
+import { SITE, formatKoreanDate, getCategoryByName } from "@/lib/site";
 
 type PostPageProps = {
   params: Promise<{ slug: string }>;
@@ -40,12 +41,14 @@ export default async function PostPage({ params }: PostPageProps) {
     notFound();
   }
 
+  const category = getCategoryByName(post.category);
+
   return (
-    <main className="page-shell">
+    <main className="page-shell article-shell">
       <JsonLd data={articleJsonLd(post)} />
       <JsonLd data={faqJsonLd(post)} />
-      <div className="wrap">
-        <article className="page-card">
+      <div className="wrap wrap-article">
+        <article className="article-page">
           {post.sample ? (
             <p className="sample-banner">
               이 글은 v1 샘플·템플릿 기사입니다. 구조 예시이며, 외부 사실의 최종
@@ -53,7 +56,11 @@ export default async function PostPage({ params }: PostPageProps) {
             </p>
           ) : null}
 
-          <p className="eyebrow">{post.category}</p>
+          <p className={`art-cat${category?.tone === "ai" ? " ai" : ""}`}>
+            <span>
+              {category?.shortName ?? post.category} · {SITE.operator}
+            </span>
+          </p>
           <h1>{post.title}</h1>
           <p className="page-lead">{post.summary}</p>
 
@@ -85,7 +92,9 @@ export default async function PostPage({ params }: PostPageProps) {
             <h2 id="summary-heading">10초 핵심 요약</h2>
             <ol>
               {post.tenSecondSummary.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <RichText text={item} />
+                </li>
               ))}
             </ol>
           </section>
@@ -95,17 +104,50 @@ export default async function PostPage({ params }: PostPageProps) {
               <section key={section.heading}>
                 <h2>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                  <p key={paragraph}>
+                    <RichText text={paragraph} />
+                  </p>
                 ))}
+                {section.quote ? (
+                  <blockquote className="art-quote">{section.quote}</blockquote>
+                ) : null}
                 {section.bullets ? (
                   <ul>
                     {section.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
+                      <li key={bullet}>
+                        <RichText text={bullet} />
+                      </li>
                     ))}
                   </ul>
                 ) : null}
+                {section.table ? (
+                  <div className="table-wrap">
+                    <table className="art-table">
+                      <thead>
+                        <tr>
+                          {section.table.headers.map((header) => (
+                            <th key={header}>{header}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr key={row.join("|")}>
+                            {row.map((cell, index) => (
+                              <td key={`${index}-${cell}`}>
+                                {index === 0 ? <strong>{cell}</strong> : cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
                 {section.takeaway ? (
-                  <p className="takeaway">핵심: {section.takeaway}</p>
+                  <p className="takeaway">
+                    핵심: <RichText text={section.takeaway} />
+                  </p>
                 ) : null}
               </section>
             ))}

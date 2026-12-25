@@ -53,7 +53,8 @@ ${body}
 export function buildLlmsTxt(): string {
   const posts = getAllPosts();
   const categoryLines = CATEGORIES.map(
-    (category, index) => `${index + 1}. ${category.name} — ${category.description}`,
+    (category, index) =>
+      `${index + 1}. ${category.name} — ${category.description} (상단 메뉴: ${category.shortName})`,
   ).join("\n");
   const principleLines = VERIFICATION_PRINCIPLES.map(
     (principle) => `- ${principle.name}: ${principle.summary}`,
@@ -79,13 +80,13 @@ export function buildLlmsTxt(): string {
 
 ## 주요 경로
 
-- [홈](${absoluteUrl("/")}): 검색, 카테고리, 검증 기준, 최신 글
-- [영란대표 소개](${absoluteUrl("/about")}): 운영자 소개
+- [홈](${absoluteUrl("/")}): 카테고리, 검증 기준, 최신 글
+- [소개](${absoluteUrl("/about")}): 운영자 영란대표 소개
 - [사용·검증 가이드](${absoluteUrl("/guide")}): 출처 표기, 날짜 정책, 수정 원칙, 이용약관·개인정보처리방침 v1
 - [robots.txt](${absoluteUrl("/robots.txt")})
 - [sitemap.xml](${absoluteUrl("/sitemap.xml")})
 
-## 카테고리 7가지
+## 카테고리 3가지
 
 ${categoryLines}
 

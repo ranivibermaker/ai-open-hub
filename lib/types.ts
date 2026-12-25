@@ -11,11 +11,18 @@ export type SourceItem = {
   note?: string;
 };
 
+export type ArticleTable = {
+  headers: string[];
+  rows: string[][];
+};
+
 export type ArticleSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
   takeaway?: string;
+  quote?: string;
+  table?: ArticleTable;
 };
 
 export type Post = {
