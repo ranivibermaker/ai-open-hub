@@ -1,0 +1,23 @@
+{
+  "name": "sallyymoon-ai-open-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "샐리문 AI 개방형 정보 허브 — 검색·AI 인용을 위한 한국어 편집형 정보 허브 v1",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

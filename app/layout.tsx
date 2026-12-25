@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { SITE } from "@/lib/site";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: SITE.name,
+    template: `%s · ${SITE.shortName}`,
+  },
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.operator }],
+  creator: SITE.operator,
+  publisher: SITE.operator,
+  alternates: {
+    canonical: SITE.url,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  other: {
+    "format-detection": "telephone=no",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ko">
+      <head>
+        <meta property="og:title" content="샐리문 AI 개방형 정보 허브" />
+        <meta property="og:image" content="/og.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </head>
+      <body>
+        <a className="skip-link" href="#main">
+          본문으로 건너뛰기
+        </a>
+        <Header />
+        <div id="main">{children}</div>
+        <Footer />
+      </body>
+    </html>
+  );
+}
