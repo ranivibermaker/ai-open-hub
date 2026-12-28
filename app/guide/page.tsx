@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { GUIDE_PAGE, guideFaqJsonLd, guideJsonLd } from "@/lib/jsonld";
 import { SITE, VERIFICATION_PRINCIPLES } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "사용·검증 가이드",
-  description:
-    "샐리문 AI 개방형 정보 허브의 공식 출처 표기, 날짜 정책, 수정 원칙, 이용약관과 개인정보처리방침 v1 기준입니다.",
+  title: GUIDE_PAGE.name,
+  description: GUIDE_PAGE.description,
   alternates: {
-    canonical: `${SITE.url}/guide`,
+    canonical: `${SITE.url}${GUIDE_PAGE.path}`,
   },
 };
 
 export default function GuidePage() {
   return (
     <main className="page-shell">
+      <JsonLd data={guideJsonLd()} />
+      <JsonLd data={guideFaqJsonLd()} />
       <div className="wrap">
         <article className="page-card prose">
           <p className="eyebrow">편집·이용 기준</p>
-          <h1>사용·검증 가이드</h1>
+          <h1>{GUIDE_PAGE.name}</h1>
           <p className="page-lead">
             이 문서는 허브 글을 읽고, 인용하고, 고치는 기준입니다. 아래
             이용약관과 개인정보처리방침은 v1 기준이며, 확인되지 않은 운영 정보는
